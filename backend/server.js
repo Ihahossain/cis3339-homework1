@@ -6,6 +6,10 @@ const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
 const mongoose = require('mongoose');
 
+const Student = require('./models/Student');
+const Course = require('./models/Course');
+const Enrollment = require('./models/Enrollment');
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -102,9 +106,21 @@ app.post('/delete-student', async (req, res) => {
 // Start the server
 const PORT = process.env.PORT || 3000;
 
+// Get all students
+app.get('/api/students', async (req, res) => {
+  try {
+    const students = await Student.find();
+    res.json(students);
+  } catch (error) {
+    console.error('Error listing students:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 async function start() {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
+    await Promise.all([Student.init(), Course.init(), Enrollment.init()]);
     console.log('Connected to MongoDB');
   } catch (err) {
     console.error('Could not connect to MongoDB:', err.message);

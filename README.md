@@ -1,3 +1,45 @@
+# Submission: Student Management System
+
+Vue 3 (Composition API, Vue Router, Pinia) + Express + MongoDB (Mongoose).
+
+## Required software
+- Node.js 18+ and npm
+- MongoDB Community Edition running locally (default port 27017, no authentication)
+
+## Environment variables
+Defined in the committed `.env` file at the project root:
+
+| Variable | Value |
+|---|---|
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017/cis3339_homework1` |
+| `PORT` | `3000` |
+
+## Start MongoDB locally
+- Windows: open Services and start "MongoDB Server" (or run `mongod`)
+- macOS (Homebrew): `brew services start mongodb-community`
+- Linux: `sudo systemctl start mongod`
+
+The database, collections, and indexes are created automatically on first start. No seed or migration step is needed.
+
+## Install, build, and run
+```bash
+npm install
+npm run build
+npm start
+```
+
+Open **http://localhost:3000**
+
+## Features
+- Students: add, search, list, delete (duplicate IDs rejected)
+- Courses: add, list, delete (duplicate IDs rejected)
+- Enrollments: enroll a student in a course (duplicates rejected) and list a course's students
+- Deleting a student or course also removes their enrollments
+
+---
+
+# Original Assignment Instructions
+
 # CIS 3339 Homework 1: Vue 3 and MongoDB Migration
 
 ## Assignment Overview
